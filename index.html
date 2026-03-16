@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bazaarly – Home</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+
+  <!-- Top bar: message + currency & language (always visible) -->
+  <div class="top-bar" id="topBar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-message" data-i18n="topBarMessage">Free delivery across India on orders over ₹999</span>
+      <div class="top-bar-options">
+        <div class="top-bar-option">
+          <span class="top-bar-label">Currency</span>
+          <select id="currencySelect" class="top-bar-select" aria-label="Currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+          </select>
+        </div>
+        <div class="top-bar-option">
+          <span class="top-bar-label">Language</span>
+          <select id="languageSelect" class="top-bar-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Bazaarly</a>
+      <nav class="navbar">
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Home</a></li>
+          <li><a href="shop.html" data-i18n="navShop">Shop</a></li>
+          <li><a href="login.html" data-i18n="navLogin">Login</a></li>
+          <li><a href="admin.html" class="nav-sellers" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="wishlist.html" class="wishlist-link"><span data-i18n="navWishlist">Wishlist</span> <span
+              class="wishlist-count empty">0</span></a>
+          <a href="cart.html" class="cart-link"><span data-i18n="navCart">Cart</span> <span
+              class="cart-count empty">0</span></a>
+        </div>
+      </nav>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero slider -->
+    <section class="hero-slider">
+      <div class="hero-slide active" data-link="shop.html">
+        <div class="container">
+          <div>
+            <p class="hero-badge">Trending</p>
+            <h2>Women's ethnic &amp; western wear</h2>
+            <p class="hero-price">starting at <strong>₹499</strong></p>
+            <a href="shop.html" class="btn">Shop now</a>
+          </div>
+          <div class="hero-img">
+            <img src="images/women_fashion_banner.png" alt="Fashion"
+              loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" data-link="shop.html?category=glasses">
+        <div class="container">
+          <div>
+            <p class="hero-badge">Accessories</p>
+            <h2>Stylish sunglasses &amp; watches</h2>
+            <p class="hero-price">starting at <strong>₹449</strong></p>
+            <a href="shop.html?category=glasses" class="btn">Shop now</a>
+          </div>
+          <div class="hero-img">
+            <img src="images/accessories_banner.png" alt="Accessories"
+              loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide" data-link="shop.html">
+        <div class="container">
+          <div>
+            <p class="hero-badge">Sale</p>
+            <h2>Summer collection — up to 40% off</h2>
+            <p class="hero-price">starting at <strong>₹349</strong></p>
+            <a href="shop.html" class="btn">Shop now</a>
+          </div>
+          <div class="hero-img">
+            <img src="images/summer_banner.png" alt="Summer"
+              loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <div class="container">
+      <!-- Category grid -->
+      <section class="category-grid" id="categoryGrid">
+        <div class="category-card" data-category="dress-frock">
+          <div class="cat-img"><i class="fa fa-tshirt"></i></div>
+          <h3>Dress & frock</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=dress-frock" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="winter-wear">
+          <div class="cat-img"><i class="fa fa-snowflake"></i></div>
+          <h3>Winter wear</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=winter-wear" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="glasses">
+          <div class="cat-img"><i class="fa fa-glasses"></i></div>
+          <h3>Glasses & lens</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=glasses" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="shorts-jeans">
+          <div class="cat-img"><i class="fa fa-vest"></i></div>
+          <h3>Shorts & jeans</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=shorts-jeans" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="t-shirts">
+          <div class="cat-img"><i class="fa fa-tshirt"></i></div>
+          <h3>T-shirts</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=t-shirts" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="jacket">
+          <div class="cat-img"><i class="fa fa-vest-patches"></i></div>
+          <h3>Jacket</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=jacket" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="watch">
+          <div class="cat-img"><i class="fa fa-clock"></i></div>
+          <h3>Watch</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=watch" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="cosmetics">
+          <div class="cat-img"><i class="fa fa-spa"></i></div>
+          <h3>Cosmetics</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=cosmetics" data-i18n="showAll">Show all</a>
+        </div>
+        <div class="category-card" data-category="electronics">
+          <div class="cat-img"><i class="fa fa-headphones"></i></div>
+          <h3>Electronics</h3>
+          <p class="cat-count">(0)</p>
+          <a href="shop.html?category=electronics" data-i18n="showAll">Show all</a>
+        </div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section class="product-section">
+        <h2 class="section-title" data-i18n="sectionNewArrivals">New Arrivals</h2>
+        <div class="products-grid" id="newArrivalsGrid"></div>
+      </section>
+
+      <!-- Trending -->
+      <section class="product-section">
+        <h2 class="section-title" data-i18n="sectionTrending">Trending</h2>
+        <div class="products-grid" id="trendingGrid"></div>
+      </section>
+
+      <!-- Deal of the day -->
+      <section class="product-section">
+        <h2 class="section-title" data-i18n="sectionDealOfDay">Deal of the day</h2>
+        <div class="deal-grid" id="dealGrid"></div>
+      </section>
+
+      <!-- New Products (with badges) -->
+      <section class="product-section">
+        <h2 class="section-title" data-i18n="sectionNewProducts">New Products</h2>
+        <div class="products-grid" id="newProductsGrid"></div>
+      </section>
+
+      <!-- Testimonial / About -->
+      <section class="testimonial" id="about">
+        <p class="quote">Aapki pasand, humara commitment — best deals yahin milte hain!</p>
+        <p class="author">Sweta</p>
+        <p class="role">Bazaarly</p>
+      </section>
+
+      <!-- Promo banner -->
+      <section class="promo-banner">
+        <h3>Summer collection — 25% off</h3>
+        <p>Starting @ ₹349</p>
+        <a href="shop.html" class="btn" data-i18n="btnShopNow">Shop now</a>
+      </section>
+
+      <!-- Services -->
+      <section class="services-grid">
+        <div class="service-card">
+          <div class="icon"><i class="fa fa-truck"></i></div>
+          <h4>All-India Delivery</h4>
+          <p>Free on orders over ₹999</p>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="fa fa-clock"></i></div>
+          <h4>Fast delivery</h4>
+          <p>2–5 business days</p>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="fa fa-headset"></i></div>
+          <h4>Customer support</h4>
+          <p>9AM – 9PM IST</p>
+        </div>
+        <div class="service-card">
+          <div class="icon"><i class="fa fa-undo"></i></div>
+          <h4>Easy returns</h4>
+          <p>7-day return policy</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <h4 data-i18n="popularCategories">Popular Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=dress-frock">Fashion</a></li>
+          <li><a href="shop.html?category=electronics">Electronics</a></li>
+          <li><a href="shop.html?category=cosmetics">Cosmetic</a></li>
+          <li><a href="shop.html?category=watch">Watches</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="products">Products</h4>
+        <ul>
+          <li><a href="shop.html">Prices drop</a></li>
+          <li><a href="shop.html">New products</a></li>
+          <li><a href="cart.html" data-i18n="navCart">Cart</a></li>
+          <li><a href="admin.html" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Company</h4>
+        <ul>
+          <li><a href="delivery.html">Delivery</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="enquiry.html">Enquiry / Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="contact">Contact</h4>
+        <ul>
+          <li>123, MG Road, Bangalore 560001</li>
+          <li>+91 80 1234 5678</li>
+          <li>support@bazaarly.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i
+          class="fa-brands fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i
+          class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+          class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+          class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="copyright">Copyright © Bazaarly. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Sellers – Bazaarly</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <div class="top-bar" id="topBar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-message" data-i18n="topBarMessage">Free delivery across India on orders over ₹999</span>
+      <div class="top-bar-options">
+        <div class="top-bar-option"><span class="top-bar-label">Currency</span><select id="currencySelect" class="top-bar-select" aria-label="Currency"><option value="INR">₹ INR</option><option value="USD">$ USD</option></select></div>
+        <div class="top-bar-option"><span class="top-bar-label">Language</span><select id="languageSelect" class="top-bar-select" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Bazaarly</a>
+      <nav class="navbar">
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Home</a></li>
+          <li><a href="shop.html" data-i18n="navShop">Shop</a></li>
+          <li><a href="login.html" data-i18n="navLogin">Login</a></li>
+          <li><a href="admin.html" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="wishlist.html" class="wishlist-link"><span data-i18n="navWishlist">Wishlist</span> <span class="wishlist-count empty">0</span></a>
+          <a href="cart.html" class="cart-link"><span data-i18n="navCart">Cart</span> <span class="cart-count empty">0</span></a>
+        </div>
+      </nav>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Menu"><i class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- CTA when not logged in as shopkeeper -->
+      <section class="seller-cta" id="sellerCta">
+        <div class="seller-cta-box">
+          <div class="seller-cta-icon"><i class="fa fa-store"></i></div>
+          <h2 data-i18n="sellerDashboard">Seller Dashboard</h2>
+          <p data-i18n="loginAsShopkeeper">Login as shopkeeper to manage your products</p>
+          <a href="login.html?return=admin.html" class="btn btn-primary" data-i18n="login">Login</a>
+        </div>
+      </section>
+      <!-- Dashboard when logged in as shopkeeper -->
+      <section class="admin-dashboard hidden" id="adminDashboard">
+        <h2 class="section-title" data-i18n="sellerDashboard">Seller Dashboard</h2>
+        <p data-i18n="sellerTagline">Add and manage your products. They will appear in the store for buyers.</p>
+        <form class="admin-add-form">
+          <h3 data-i18n="addNewProduct">Add New Product</h3>
+          <label for="productName" data-i18n="productName">Product name</label>
+          <input id="productName" type="text" placeholder="e.g. Wireless Mouse" required>
+          <label for="productPrice" data-i18n="price">Price (₹)</label>
+          <input id="productPrice" type="number" step="0.01" min="0" placeholder="299" required>
+          <label for="productDescription" data-i18n="description">Description</label>
+          <textarea id="productDescription" placeholder="Short description (optional)."></textarea>
+          <label for="productImage" data-i18n="imageUrl">Image URL</label>
+          <input id="productImage" type="url" placeholder="https://... (optional)">
+          <button type="submit" class="btn" data-i18n="addProduct">Add Product</button>
+        </form>
+        <h3 data-i18n="yourProducts">Your Products</h3>
+        <div class="admin-products-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <h4 data-i18n="popularCategories">Popular Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=dress-frock">Fashion</a></li>
+          <li><a href="shop.html?category=electronics">Electronics</a></li>
+          <li><a href="shop.html?category=cosmetics">Cosmetic</a></li>
+          <li><a href="shop.html?category=watch">Watches</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="products">Products</h4>
+        <ul>
+          <li><a href="shop.html">Prices drop</a></li>
+          <li><a href="shop.html">New products</a></li>
+          <li><a href="cart.html" data-i18n="navCart">Cart</a></li>
+          <li><a href="admin.html" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Company</h4>
+        <ul>
+          <li><a href="delivery.html">Delivery</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="enquiry.html">Enquiry / Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="contact">Contact</h4>
+        <ul>
+          <li>123, MG Road, Bangalore 560001</li>
+          <li>+91 80 1234 5678</li>
+          <li>support@bazaarly.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="copyright">Copyright © Bazaarly. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

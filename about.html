@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us – Bazaarly</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="top-bar" id="topBar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-message" data-i18n="topBarMessage">Free delivery across India on orders over ₹999</span>
+      <div class="top-bar-options">
+        <div class="top-bar-option"><span class="top-bar-label">Currency</span><select id="currencySelect"
+            class="top-bar-select" aria-label="Currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+          </select></div>
+        <div class="top-bar-option"><span class="top-bar-label">Language</span><select id="languageSelect"
+            class="top-bar-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+          </select></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">Bazaarly</a>
+      <nav class="navbar">
+        <ul>
+          <li><a href="index.html" data-i18n="navHome">Home</a></li>
+          <li><a href="shop.html" data-i18n="navShop">Shop</a></li>
+          <li><a href="login.html" data-i18n="navLogin">Login</a></li>
+          <li><a href="admin.html" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="wishlist.html" class="wishlist-link"><span data-i18n="navWishlist">Wishlist</span> <span
+              class="wishlist-count empty">0</span></a>
+          <a href="cart.html" class="cart-link"><span data-i18n="navCart">Cart</span> <span
+              class="cart-count empty">0</span></a>
+        </div>
+      </nav>
+      <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Menu"><i
+          class="fa fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="about-hero">
+      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1920&q=80" alt="Bazaarly Vibe"
+        class="about-hero-img">
+      <div class="about-hero-overlay">
+        <h1>About Bazaarly</h1>
+        <p>Your destination for curated style and tech.</p>
+      </div>
+    </div>
+    <div class="container page-content">
+      <p class="lead">Curated fashion, accessories, and electronics for the new-age India – delivered with speed, style,
+        and trust.</p>
+
+      <section class="info-block">
+        <h2>Our story</h2>
+        <p>Bazaarly was created to bring together the best of style and technology in one simple, easy-to-use shopping
+          experience. From everyday fashion essentials to smart gadgets, we handpick products that feel premium but stay
+          pocket-friendly.</p>
+      </section>
+
+      <section class="info-block">
+        <h2>Why shoppers love us</h2>
+        <p>Fast delivery, honest pricing, and a smooth experience from homepage to checkout. We focus on:</p>
+        <ul>
+          <li>Fresh drops across fashion, accessories, and electronics</li>
+          <li>Clear pricing with support for multiple payment methods</li>
+          <li>Order tracking so you always know “order kidhar tak pahucha?”</li>
+          <li>Responsive support for any questions about your order</li>
+        </ul>
+      </section>
+
+      <section class="info-block">
+        <h2>Our vibe</h2>
+        <p>Desi hearts, global trends. Hum chahte hain ki aapko wahi cheez mile jo aapko suit bhi kare aur pocket ko
+          bhi. Shop from anywhere, track from anywhere, and enjoy a clutter-free, modern interface that just works.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <h4 data-i18n="popularCategories">Popular Categories</h4>
+        <ul>
+          <li><a href="shop.html?category=dress-frock">Fashion</a></li>
+          <li><a href="shop.html?category=electronics">Electronics</a></li>
+          <li><a href="shop.html?category=cosmetics">Cosmetic</a></li>
+          <li><a href="shop.html?category=watch">Watches</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="products">Products</h4>
+        <ul>
+          <li><a href="shop.html">Prices drop</a></li>
+          <li><a href="shop.html">New products</a></li>
+          <li><a href="cart.html" data-i18n="navCart">Cart</a></li>
+          <li><a href="admin.html" data-i18n="navForSellers">For Sellers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Our Company</h4>
+        <ul>
+          <li><a href="delivery.html">Delivery</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="enquiry.html">Enquiry / Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="contact">Contact</h4>
+        <ul>
+          <li>123, MG Road, Bangalore 560001</li>
+          <li>+91 80 1234 5678</li>
+          <li>support@bazaarly.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i
+          class="fa-brands fa-instagram"></i></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i
+          class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="X (Twitter)"><i
+          class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+          class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="copyright">Copyright © Bazaarly. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
